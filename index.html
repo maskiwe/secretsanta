@@ -447,6 +447,7 @@ const conf = (() => {
 function burst(big){ conf(big); }
 
 /* ---------- boot ---------- */
+addEventListener("hashchange", () => location.reload());
 (async function boot(){
   const hash = new URLSearchParams(location.hash.slice(1));
   try{ EVENT = await rpc("santa_get_event",{p_event:EVENT_ID}); }
