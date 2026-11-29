@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Secret Santa · Manoir du Bas Carheil</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1530">
+<meta name="theme-color" content="#14070a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Great+Vibes&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0b1530; --night2:#14234a; --gold:#f5c451; --gold2:#ffdf8a;
@@ -121,6 +121,66 @@ textarea:focus{border-color:var(--gold)}
 .stat span{font-size:12px;color:var(--muted);font-weight:700}
 .santa-hat{font-size:40px;display:block;text-align:center;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+
+/* ===== DA film de Noël ===== */
+:root{--night:#14070a;--night2:#2a0d14;--gold:#e8b85c;--gold2:#f7dca0;--red:#b3122e;--red2:#7a0a1e;--wine:#5b0f1a;--cream:#fbf3e4;--pine:#1d3b2a;--muted:#d9b9a6;--snow:#fff8ee}
+body:before{background:radial-gradient(900px 600px at 50% 0%, #5b1622 0%, #2a0d14 45%, #14070a 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+h1,h2,.result .name,.countdown b{font-family:"Playfair Display",Georgia,serif}
+.poster{text-align:center;padding-top:6px}
+.presents{font-weight:800;letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:var(--gold2);opacity:.9}
+h1{margin:10px 0 0;line-height:.9;text-shadow:none}
+h1 .script{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(78px,24vw,124px);color:var(--gold);text-shadow:0 0 28px rgba(232,184,92,.55),0 0 2px rgba(255,240,200,.9);transform:rotate(-4deg);margin-bottom:-6px}
+h1 .serif{display:block;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:clamp(30px,8.6vw,46px);color:var(--cream);letter-spacing:.01em;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.tagline{margin:14px auto 0;max-width:330px;font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:var(--muted)}
+.release{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--cream)}
+.release{flex-direction:column;gap:7px}.release i{display:none}
+.meta{display:none}
+.countdown{color:var(--muted);letter-spacing:.06em}
+.countdown b{color:var(--gold);font-size:24px;font-style:italic}
+.card{background:linear-gradient(180deg,rgba(91,15,26,.55),rgba(30,8,12,.72));border:1px solid rgba(232,184,92,.28);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,230,180,.12)}
+h2{font-style:italic;font-weight:900;font-size:32px;color:var(--cream)}
+.sub{color:var(--muted)}
+/* étiquettes cadeau */
+.grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px 14px;padding-top:8px}
+.orn{background:linear-gradient(160deg,#fffaf0,var(--cream) 60%,#efe0c2);color:var(--wine);border-radius:10px 10px 10px 10px;padding:26px 8px 14px;box-shadow:0 10px 22px rgba(0,0,0,.4),inset 0 0 0 2px rgba(122,10,30,.08),inset 0 0 0 6px var(--cream),inset 0 0 0 7px rgba(179,18,46,.35);font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:19px;animation-duration:4s;transform-origin:50% -18px}
+.orn:before{top:9px;width:11px;height:11px;border-radius:50%;background:#14070a;box-shadow:0 0 0 3px #c9a24e}
+.orn:after{top:-18px;left:50%;width:2px;height:22px;border-radius:0;background:linear-gradient(var(--red),var(--red2));transform:translateX(-50%);z-index:-1}
+.orn small{font-family:Nunito,sans-serif;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);opacity:.85;margin-top:6px}
+/* code */
+.dot{border-color:var(--gold)}
+.key{background:rgba(251,243,228,.06);border:1px solid rgba(232,184,92,.3);font-family:"Playfair Display",serif;font-weight:700}
+.key:active{background:rgba(232,184,92,.35)}
+.btn{background:linear-gradient(180deg,#f7dca0,var(--gold));box-shadow:0 5px 0 #9c7426,0 12px 24px rgba(0,0,0,.35)}
+.btn.red{background:linear-gradient(180deg,#d0213f,var(--red2));box-shadow:0 5px 0 #4a0612,0 12px 24px rgba(0,0,0,.35)}
+/* cadeau tartan */
+.gift .box,.gift .lid{background:
+  repeating-linear-gradient(90deg,rgba(0,0,0,.22) 0 8px,transparent 8px 22px,rgba(29,59,42,.55) 22px 30px,transparent 30px 44px),
+  repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 8px,transparent 8px 22px,rgba(29,59,42,.55) 22px 30px,transparent 30px 44px),
+  linear-gradient(90deg,var(--red2),var(--red) 50%,var(--red2))}
+.gift .box:before,.gift .lid:before{background:linear-gradient(90deg,#b8892f,var(--gold2),#b8892f)}
+.bow i{border-color:var(--gold)}
+.result .lbl{color:var(--gold2);letter-spacing:.3em;font-size:11px}
+.result .name{font-style:italic;font-weight:900;color:var(--cream);text-shadow:0 0 30px rgba(232,184,92,.65),0 4px 0 rgba(0,0,0,.35)}
+.result .shh{font-family:"Playfair Display",serif;font-style:italic;color:var(--muted)}
+.panel{background:rgba(20,7,10,.4);border:1px dashed rgba(232,184,92,.35)}
+.panel h3{color:var(--gold2)}
+textarea{background:rgba(251,243,228,.06);border-color:rgba(232,184,92,.3)}
+.toast{background:var(--cream);color:var(--wine)}
+.stat b{color:var(--gold);font-family:"Playfair Display",serif}
+.spinner{border-top-color:var(--gold)}
+/* générique */
+.credits{position:relative;z-index:2;max-width:520px;margin:34px auto 0;text-align:center;color:rgba(251,243,228,.6);font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9}
+.credits b{display:block;font-size:10px;letter-spacing:.4em;color:var(--gold2);margin-bottom:2px}
+.credits span{color:var(--cream);font-weight:800}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity 1s}
+#intro.out{opacity:0;pointer-events:none}
+#intro .l1{color:var(--cream);font-weight:800;letter-spacing:.5em;text-transform:uppercase;font-size:12px;opacity:0;animation:fadeup 1.2s .3s forwards}
+#intro .l2{font-family:"Great Vibes",cursive;font-size:clamp(70px,22vw,120px);color:var(--gold);text-shadow:0 0 40px rgba(232,184,92,.6);opacity:0;animation:fadeup 1.4s 1.2s forwards;margin:10px 0}
+#intro .l3{font-family:"Playfair Display",serif;font-style:italic;color:var(--cream);font-size:20px;opacity:0;animation:fadeup 1.2s 2s forwards}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.win{fill:#ffc66b}
+
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -131,9 +191,9 @@ textarea:focus{border-color:var(--gold)}
 <div class="manor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice">
   <defs>
-    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#0a1226"/><stop offset="1" stop-color="#050913"/></linearGradient>
+    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c080d"/><stop offset="1" stop-color="#0c0305"/></linearGradient>
   </defs>
-  <g fill="#081022">
+  <g fill="#120509">
     <path d="M0 230 L0 170 L40 120 L80 170 L60 170 L100 110 L140 170 L120 170 L160 130 L200 190 L200 230Z"/>
     <path d="M1000 230 L1000 180 L1040 120 L1080 180 L1060 180 L1100 100 L1140 180 L1120 180 L1160 130 L1200 170 L1200 230Z"/>
   </g>
@@ -167,15 +227,19 @@ textarea:focus{border-color:var(--gold)}
 </div>
 
 <main id="app">
-  <header>
-    <div class="kicker">🎅 Secret Santa en famille</div>
-    <h1 id="title">Noël au <span>Bas Carheil</span></h1>
+  <header class="poster">
+    <div class="presents">La famille présente</div>
+    <h1><span class="script">Noël</span><span class="serif">au Bas Carheil</span></h1>
+    <div class="tagline">Quatorze invités. Un seul tirage. Et surtout, pas un mot.</div>
+    <div class="release" id="release"></div>
     <div class="meta" id="meta"></div>
     <div class="countdown" id="countdown"></div>
   </header>
   <section id="view"><div class="spinner"></div></section>
+  <div class="credits" id="credits"></div>
 </main>
 <div class="toast" id="toast"></div>
+<div id="intro" hidden><div class="l1">La famille présente</div><div class="l2">Noël</div><div class="l3">au Bas Carheil</div></div>
 
 <script>
 (() => {
@@ -184,7 +248,7 @@ const SB_URL = "https://mtbjxfmhdgctmgbwkrch.supabase.co";
 const SB_KEY = "sb_publishable_WuWQr7eX3gTgMefSG5dGWA_JAoYt6P_";
 const EVENT_ID = "106a2473-752f-4512-b102-2a9d7172275b";
 const STORE = "santa.bascarheil.me";
-const COLORS = ["#d6334a","#1f8a5b","#2f6fd6","#c9902a","#8b45c9","#e0663a","#16807f"];
+const COLORS = ["#fbf3e4"];
 
 const $ = (s, el=document) => el.querySelector(s);
 const view = $("#view");
@@ -232,6 +296,8 @@ async function rpc(fn, args){
 
 /* ---------- header ---------- */
 function renderHeader(){
+  const rel = $("#release"); rel.replaceChildren("Le 24 décembre", h("i"), EVENT.location || "Bas Carheil", h("i"), "Budget " + (EVENT.budget||""));
+  const cr = $("#credits"); cr.replaceChildren(h("b",{},"Avec"), ...EVENT.participants.flatMap((p,i)=>[i?" · ":"", h("span",{},p.name)]), h("br"), h("br"), h("b",{},"Réalisation"), h("span",{},"Le Père Noël"), " · Une production du Bas Carheil");
   const meta = $("#meta"); meta.replaceChildren();
   meta.append(h("span",{class:"chip"},"📅 24 décembre"));
   if (EVENT.location) meta.append(h("span",{class:"chip"},"🏰 ", EVENT.location));
@@ -252,11 +318,11 @@ function screenPick(){
   const grid = h("div",{class:"grid"});
   EVENT.participants.forEach((p,i) => {
     grid.append(h("button",{class:"orn", style:`--c:${COLORS[i%COLORS.length]};--d:${(i%5)*-.6}s`, onclick:()=>screenPin(p)},
-      p.name, h("small",{}, p.claimed ? "🔒 déjà connecté" : "✨ c'est moi !")));
+      p.name, h("small",{}, p.claimed ? "🔒 déjà là" : "c'est moi")));
   });
   setView(h("div",{class:"card"},
     h("h2",{},"Qui es-tu ?"),
-    h("p",{class:"sub"},"Choisis ton prénom pour découvrir à qui tu offres un cadeau."),
+    h("p",{class:"sub"},"Trouve ton étiquette pour découvrir le rôle que le destin t'a confié."),
     grid));
 }
 
@@ -318,13 +384,13 @@ async function screenGift(me, opts={}){
   if (opts.replay) seen = false;
 
   if (!d.drawn){
-    setView(h("div",{class:"card"}, h("span",{class:"santa-hat"},"🎅"), h("h2",{},`Patience ${d.me} !`),
+    setView(h("div",{class:"card"}, h("span",{class:"santa-hat"},"🎬"), h("h2",{},`Patience ${d.me} !`),
       h("p",{class:"sub"},"Le tirage n'a pas encore eu lieu. Reviens bientôt !"), wishlistEditor(me,d), footer(me)));
     return;
   }
 
   const result = h("div",{class:"result"},
-    h("div",{class:"lbl"},"Cette année, tu gâtes"),
+    h("div",{class:"lbl"},"Et dans le rôle de la personne que tu gâtes"),
     h("div",{class:"name",style:`font-size:min(84px, calc((100vw - 90px) / ${Math.max(4,d.receiver.length)*0.5}))`}, [...d.receiver].map((ch,i)=>h("span",{class:"letter",style:`animation-delay:${.15+i*.07}s`}, ch===" "?" ":ch))),
     h("div",{class:"shh"},"🤫 Chut, c'est un secret !"),
     h("div",{class:"panel"},
@@ -339,7 +405,7 @@ async function screenGift(me, opts={}){
   const gift = h("div",{class:"gift idle"}, h("div",{class:"box"}), h("div",{class:"lid"}, h("div",{class:"bow"},h("i"),h("i"))));
   const beam = h("div",{class:"beam"});
   const tap = h("div",{class:"tap"},"👆 Touche le cadeau pour l'ouvrir");
-  const intro = h("div",{}, h("h2",{},`${d.me}, ton cadeau t'attend !`));
+  const intro = h("div",{}, h("h2",{},`${d.me}, une surprise t'attend`));
   let opened = false;
   const stage = h("div",{class:"stage", onclick:()=>{
     if (opened) return; opened = true; tap.remove();
@@ -419,7 +485,11 @@ async function screenAdmin(token){
   const c = $("#snow"), x = c.getContext("2d"); let W,H,F=[];
   const rs = () => { W=c.width=innerWidth*devicePixelRatio; H=c.height=innerHeight*devicePixelRatio; F=Array.from({length:Math.min(140,Math.floor(innerWidth/6))},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.4+.6)*devicePixelRatio,s:Math.random()*.6+.3,w:Math.random()*Math.PI*2})); };
   rs(); addEventListener("resize", rs);
-  (function loop(){ x.clearRect(0,0,W,H); x.fillStyle="rgba(255,255,255,.85)";
+  const B = Array.from({length:18},()=>({x:Math.random(),y:Math.random(),r:Math.random()*60+25,a:Math.random()*.18+.06,v:(Math.random()-.5)*.0002,c:["255,200,120","255,150,110","255,230,190","220,60,70"][Math.floor(Math.random()*4)],p:Math.random()*6}));
+  (function loop(){ x.clearRect(0,0,W,H);
+    for (const b of B){ b.x+=b.v; b.p+=.01; if(b.x<-.1)b.x=1.1; if(b.x>1.1)b.x=-.1; const r=b.r*devicePixelRatio, cx=b.x*W, cy=b.y*H+Math.sin(b.p)*10*devicePixelRatio, al=b.a*(.75+.25*Math.sin(b.p*1.7));
+      const g=x.createRadialGradient(cx,cy,0,cx,cy,r); g.addColorStop(0,`rgba(${b.c},${al})`); g.addColorStop(.7,`rgba(${b.c},${al*.6})`); g.addColorStop(1,`rgba(${b.c},0)`); x.fillStyle=g; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill(); }
+    x.fillStyle="rgba(255,248,238,.85)";
     for (const f of F){ f.y+=f.s*devicePixelRatio; f.w+=.01; f.x+=Math.sin(f.w)*.4*devicePixelRatio; if(f.y>H){f.y=-5;f.x=Math.random()*W;} x.beginPath(); x.arc(f.x,f.y,f.r,0,7); x.fill(); }
     requestAnimationFrame(loop); })();
 })();
@@ -428,7 +498,7 @@ async function screenAdmin(token){
 const conf = (() => {
   const c = $("#confetti"), x = c.getContext("2d"); let P=[], run=false;
   const rs = () => { c.width=innerWidth*devicePixelRatio; c.height=innerHeight*devicePixelRatio; }; rs(); addEventListener("resize", rs);
-  const cols = ["#f5c451","#ffdf8a","#d6334a","#1f8a5b","#ffffff","#2f6fd6"];
+  const cols = ["#e8b85c","#f7dca0","#b3122e","#fbf3e4","#d0213f","#2f5a3e"];
   function loop(){
     x.clearRect(0,0,c.width,c.height);
     P = P.filter(p=>p.life>0);
@@ -448,6 +518,13 @@ function burst(big){ conf(big); }
 
 /* ---------- boot ---------- */
 addEventListener("hashchange", () => location.reload());
+(function intro(){
+  let done = false; try{ done = sessionStorage.getItem("santa.intro")==="1"; sessionStorage.setItem("santa.intro","1"); }catch(e){}
+  if (done || location.hash.includes("admin")) return;
+  const el = $("#intro"); el.hidden = false;
+  const close = () => { el.classList.add("out"); setTimeout(()=>el.remove(), 1100); };
+  el.addEventListener("click", close); setTimeout(close, 3600);
+})();
 (async function boot(){
   const hash = new URLSearchParams(location.hash.slice(1));
   try{ EVENT = await rpc("santa_get_event",{p_event:EVENT_ID}); }
