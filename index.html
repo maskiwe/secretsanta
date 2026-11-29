@@ -134,7 +134,7 @@ h1 .script{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-
 h1 .serif{display:block;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:clamp(30px,8.6vw,46px);color:var(--cream);letter-spacing:.01em;text-shadow:0 3px 18px rgba(0,0,0,.6)}
 .tagline{margin:14px auto 0;max-width:330px;font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:var(--muted)}
 .release{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--cream)}
-.release{flex-direction:column;gap:7px}.release i{display:none}
+.release{flex-direction:column;gap:7px}.release span{display:block}
 .meta{display:none}
 .countdown{color:var(--muted);letter-spacing:.06em}
 .countdown b{color:var(--gold);font-size:24px;font-style:italic}
@@ -296,7 +296,7 @@ async function rpc(fn, args){
 
 /* ---------- header ---------- */
 function renderHeader(){
-  const rel = $("#release"); rel.replaceChildren("Le 24 décembre", h("i"), EVENT.location || "Bas Carheil", h("i"), "Budget " + (EVENT.budget||""));
+  const rel = $("#release"); rel.replaceChildren(h("span",{},"Le 24 décembre"), h("span",{},EVENT.location || "Bas Carheil"), h("span",{},"Budget " + (EVENT.budget||"")));
   const cr = $("#credits"); cr.replaceChildren(h("b",{},"Avec"), ...EVENT.participants.flatMap((p,i)=>[i?" · ":"", h("span",{},p.name)]), h("br"), h("br"), h("b",{},"Réalisation"), h("span",{},"Le Père Noël"), " · Une production du Bas Carheil");
   const meta = $("#meta"); meta.replaceChildren();
   meta.append(h("span",{class:"chip"},"📅 24 décembre"));
