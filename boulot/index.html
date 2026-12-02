@@ -75,6 +75,18 @@ h2{margin:0 0 4px;text-align:center;font-weight:900;font-stretch:62%;text-transf
 .tag .flag.ok{background:var(--char)}
 .tag:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--amber))}
 
+.how{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.how span{background:rgba(238,235,230,.08);border:1px solid rgba(238,235,230,.16);border-radius:99px;padding:6px 11px;font-size:12.5px;color:var(--off)}
+.how span b{color:var(--amber);margin-right:4px}
+.how span.on{background:var(--amber);color:var(--black);border-color:var(--amber)}
+.how span.on b{color:var(--black)}
+.tag .cta{display:block;margin-top:8px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.back{display:inline-flex;align-items:center;gap:6px;background:rgba(238,235,230,.08);border:1px solid rgba(238,235,230,.2);color:var(--off);border-radius:99px;padding:8px 14px;font:600 14px Archivo,system-ui,sans-serif;cursor:pointer;margin-bottom:12px}
+.confirm{text-align:center}
+.confirm .who{display:inline-block;background:var(--off);color:var(--black);border-radius:6px;padding:12px 22px;margin:8px 0 18px;font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:56px;line-height:1;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.confirm .acts{display:flex;flex-direction:column;gap:12px;align-items:center}
+.confirm .acts .btn{min-width:240px}
+.btn.ghost{background:transparent;color:var(--off);box-shadow:none;border:1px solid rgba(238,235,230,.35)}
 /* code */
 .pinwrap{text-align:center}
 .dots{display:flex;justify-content:center;gap:12px;margin:18px 0 8px}
@@ -280,20 +292,34 @@ function tick(){
 function screenPick(){
   const grid = h("div",{class:"grid"});
   EVENT.participants.forEach((p,i) => {
-    grid.append(h("button",{class:"tag", style:`--c:${ACCENTS[i%ACCENTS.length]}`, onclick:()=>screenPin(p)},
+    grid.append(h("button",{class:"tag", style:`--c:${ACCENTS[i%ACCENTS.length]}`, onclick:()=>screenConfirm(p)},
       h("span",{class:"ref"}, h("span",{},ref(p.name))),
       h("span",{class:"nm"}, p.name),
       h("span",{class:"st"}, STATES[i%STATES.length]),
       barcode(p.name),
+      h("span",{class:"cta"}, "C'est moi →"),
       p.claimed ? h("span",{class:"flag ok"},"réceptionné") : h("span",{class:"flag"},"à contrôler")));
   });
   setView(h("div",{class:"card"},
-    h("span",{class:"step"},"Étape 1 · Réception"),
-    h("h2",{},"Trouve ta fiche"),
-    h("p",{class:"sub"},"Chaque collègue est un article arrivé à l'entrepôt ReeXmas. Clique sur le tien."),
+    h("h2",{},"Clique sur ton prénom 👇"),
+    h("p",{class:"sub"},"Chaque collègue est un article arrivé à l'entrepôt ReeXmas. Trouve ta fiche pour lancer ton contrôle."),
+    howSteps(1),
     grid));
 }
 
+function howSteps(n){
+  const t = ["Ton prénom","Ton code","Ton tirage"];
+  return h("div",{class:"how"}, t.map((x,i)=>h("span",{class: i+1===n ? "on" : ""}, h("b",{},i+1), x)));
+}
+function screenConfirm(p){
+  setView(h("div",{class:"card confirm"},
+    howSteps(1),
+    h("p",{class:"sub",style:"margin-bottom:0"}, p.claimed ? "Cette fiche est déjà réceptionnée. C'est bien toi ?" : "Petit contrôle avant de commencer, tu es bien :"),
+    h("div",{class:"who"}, p.name),
+    h("div",{class:"acts"},
+      h("button",{class:"btn",onclick:()=>screenPin(p)}, p.claimed ? "Oui, j'entre mon code" : `Oui, je suis ${p.name}`),
+      h("button",{class:"btn ghost",onclick:screenPick},"Non, retour à la liste"))));
+}
 function screenPin(p){
   const isNew = !p.claimed;
   let step = isNew ? "create" : "enter", code = "", first = "", busy = false;
@@ -331,7 +357,7 @@ function screenPin(p){
     h("button",{class:"key ghost",onclick:()=>press("del"),"aria-label":"Effacer"},"⌫"));
   document.onkeydown = (e) => { if (!document.body.contains(pad)) { document.onkeydown=null; return; } if (/^[0-9]$/.test(e.key)) press(e.key); if (e.key==="Backspace") press("del"); };
   paint();
-  setView(h("div",{class:"card pinwrap"}, h("span",{class:"step"},"Étape 2 · Badge agent"), title, sub, dots, msg, pad,
+  setView(h("div",{class:"card pinwrap"}, h("button",{class:"back",onclick:screenPick},"← Pas moi, retour à la liste"), howSteps(2), title, sub, dots, msg, pad,
     isNew ? null : h("p",{class:"sub",style:"margin-top:14px;font-size:13px"},"Code oublié ? Demande à Maxime de le réinitialiser.")));
 }
 
@@ -381,7 +407,7 @@ async function screenGift(me, opts={}){
   const bar = h("i"), ptxt = h("div",{class:"ptxt"});
   const progress = h("div",{class:"progress"}, h("div",{class:"pbar"}, bar), ptxt);
   const tap = h("div",{class:"tap"},"👆 Touche le colis pour lancer le contrôle");
-  const intro = h("div",{}, h("span",{class:"step"},"Étape 3 · Contrôle qualité"), h("h2",{},`Un colis pour ${d.me}`));
+  const intro = h("div",{}, howSteps(3), h("h2",{},`Un colis pour ${d.me}`));
   let started = false;
   const stage = h("div",{class:"stage", onclick: async ()=>{
     if (started) return; started = true; tap.remove();
@@ -422,7 +448,22 @@ function wishlistEditor(me, d){
 function footer(me){
   return h("div",{class:"foot"},
     h("button",{class:"link",onclick:()=>screenGift(me,{replay:true})},"🔁 Relancer le contrôle"),
-    h("button",{class:"link",onclick:()=>{ store(null); screenPick(); }},"Ce n'est pas moi"));
+    h("button",{class:"link",onclick:()=>screenRelease(me)},"Ce n'est pas mon prénom"));
+}
+function screenRelease(me){
+  setView(h("div",{class:"card confirm"},
+    h("h2",{},"Mauvaise fiche ?"),
+    h("p",{class:"sub"},"Pas de panique. On libère ce prénom pour que la bonne personne puisse se connecter. Tu pourras ensuite choisir le tien."),
+    h("p",{class:"sub",style:"font-size:13px"},"Si tu as vu un tirage qui n'était pas le tien, préviens Maxime : il pourra refaire le tirage pour garder le secret."),
+    h("div",{class:"acts"},
+      h("button",{class:"btn red",onclick: async ()=>{
+        try{ const r = await rpc("santa_release",{p_participant:me.id,p_pin:me.pin}); if (!r.ok) throw new Error("Code invalide");
+          try{ localStorage.removeItem(STORE+".seen."+me.id); }catch(e){}
+          store(null); const p = EVENT.participants.find(x=>x.id===me.id); if (p) p.claimed = false;
+          toast("Prénom libéré ✅"); screenPick(); }
+        catch(e){ toast(e.message); }
+      }},"Libérer ce prénom"),
+      h("button",{class:"btn ghost",onclick:()=>screenGift(me)},"Annuler"))));
 }
 
 /* admin */
