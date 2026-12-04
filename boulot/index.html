@@ -277,6 +277,7 @@ async function rpc(fn, args){
   if (!r.ok){
     if (r.status >= 500) throw new Error(SLEEP);
     const m = (data && data.message) || "";
+    if (m.includes("NON_REVENDIQUE") || m.includes("INCONNU")){ const e = new Error("Reconnecte-toi avec ton prénom"); e.relogin = true; throw e; }
     const code = Object.keys(ERR).find(k => m.includes(k));
     throw new Error(code ? ERR[code] : "Oups, une erreur est survenue.");
   }
@@ -378,7 +379,7 @@ async function screenGift(me, opts={}){
   setView(h("div",{class:"spinner"}));
   let d;
   try{ d = await rpc("santa_my_draw",{p_participant:me.id, p_pin:me.pin}); }
-  catch(e){ setView(h("div",{class:"card"},h("p",{class:"sub"},e.message),h("div",{class:"foot"},h("button",{class:"btn",onclick:()=>screenGift(me)},"Réessayer")))); return; }
+  catch(e){ if (e.relogin){ store(null); try{ localStorage.removeItem(STORE+".seen."+me.id); }catch(_){} const p = EVENT.participants.find(x=>x.id===me.id); if (p) p.claimed = false; screenPick(); toast("Choisis ton prénom pour revoir ton tirage"); return; } setView(h("div",{class:"card"},h("p",{class:"sub"},e.message),h("div",{class:"foot"},h("button",{class:"btn",onclick:()=>screenGift(me)},"Réessayer")))); return; }
   if (!d.ok){ store(null); screenPick(); toast("Reconnecte-toi avec ton code"); return; }
 
   const seenKey = STORE+".seen."+me.id;
